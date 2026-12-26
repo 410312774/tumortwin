@@ -1,0 +1,53 @@
+[project]
+name = "tumortwin"
+dynamic = ["version"]
+requires-python = ">=3.10, <3.12"
+
+dependencies = [
+    "numpy==1.23.5",
+    "scipy >= 1.13",
+    "matplotlib >= 3.9",
+    "torch",
+    "torchdiffeq",
+    "ipykernel",
+    "ipywidgets",
+    "nbformat",
+    "rich",
+    "nibabel",
+    "pydantic",
+    "pydantic-settings",
+    "typing-extensions",
+    "tqdm",
+    "types-tqdm"
+]
+
+[project.optional-dependencies]
+docs = [
+    "mkdocs",
+    "mkdocs-material",
+    "mkdocs-jupyter",
+    "mkdocstrings",
+    "mkdocstrings-python",
+    "pymdown-extensions"
+]
+dev = [
+    "pytest",
+    "mypy",
+    "flake8",
+    "black[jupyter]",
+    "isort",
+]
+
+[tool.setuptools]
+packages.find.include = ["tumortwin*"]
+
+[tool.isort]
+profile = "black"
+
+[[tool.mypy.overrides]]
+module = "numba.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "scipy.*"
+ignore_missing_imports = true
